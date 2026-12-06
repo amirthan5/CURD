@@ -1,0 +1,63 @@
+<html>
+<head>
+    <title>Churn Rate Calculator</title>
+    <style>
+        body{
+            background-color: lightblue;
+        }
+        h1{
+            margin:30px;
+            text-align: center;
+        }
+        label{
+            display:block;
+            text-align: center;
+            font-size: 25px;
+        }
+        input{
+            display:block;
+            margin:auto;
+            width: 300px;
+            height: 50px;
+            font-size: 25px;
+            color:black;
+            background-color: pink;
+            text-align: right;
+            border: 3px solid;
+            border-radius: 10px;
+        }
+        button{
+            display:block;
+            margin:auto;
+            margin-bottom:10px;
+            height:30px;
+            width:100px;
+            color: black;
+            background-color: pink;
+            font-size:20px;
+            border: 3px solid;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        <h1>Churn Rate Calculator</h1>
+        
+        <label>Customer at Start:</label>
+        <input type="number" name="cstart" value="{{cstart}}">
+        <br>
+        
+        <label>Customer Lost:</label>
+        <input type="number" name="clost" value="{{clost}}">
+        <br>
+        
+        <button type="submit">Calculate</button>
+        <br>
+
+        <label>Churn Rate:</label>
+        <input type="number" name="churn" value="{{churn}}">
+    </form>
+</body>
+</html>
